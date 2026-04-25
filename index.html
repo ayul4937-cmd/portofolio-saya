@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Saya</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:italic,wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-overlay"></div>
+    
+    <div class="wrapper">
+        <section id="hero">
+            <div class="hero-content">
+                <div class="profile-photo-container">
+                    <img src="WhatsApp Image 2026-04-25 at 21.14.28.jpeg" alt="Ayu Lestari" class="hero-profile-photo">
+                </div>
+                <p class="greeting">Sampurasun,</p>
+                <h1>Ayu Lestari</h1>
+                <p class="tagline">Accounting Student | Production Professional | Linguist</p>
+                <button class="btn-primary" onclick="bukaProfil()">Kenali Saya Lebih Dekat</button>
+            </div>
+        </section>
+
+        <section id="biografi" class="hidden">
+            <div class="container">
+                <div class="glass-card">
+                    <button class="btn-close" onclick="tutupProfil()">×</button>
+                    
+                    <div class="content-grid">
+                        <div class="profile-side">
+                            <div class="photo-box">
+                                <img src="WhatsApp Image 2026-04-25 at 22.06.58.jpeg" alt="Ayu Lestari">
+                            </div>
+                            <h3>Kemampuan Bahasa</h3>
+                            <div class="lang-tags">
+                                <span>🇯🇵 Jepang (Nihongo)</span>
+                                <span>🇨🇳 Mandarin (Putonghua)</span>
+                            </div>
+                        </div>
+
+                        <div class="info-side">
+                            <div class="info-side">
+    <h2>Biografi Profesional</h2>
+    
+    <div class="lang-switcher">
+        <button onclick="ubahBahasa('id')" class="btn-lang active">🇮🇩 Indonesia</button>
+        <button onclick="ubahBahasa('jp')" class="btn-lang">🇯🇵 日本語</button>
+        <button onclick="ubahBahasa('cn')" class="btn-lang">🇨🇳 中文</button>
+    </div>
+
+    <p id="bio-text" class="bio-content">
+        Saya adalah mahasiswi Semester 3 program studi <strong>D3 Komputerisasi Akuntansi</strong> di <strong>Institut Citra Buana Indonesia</strong>. 
+        Mempelajari pemrograman dan akuntansi secara bersamaan memberikan tantangan tersendiri bagi saya—rumit namun sangat menarik untuk ditaklukkan.
+    </p>
+
+    <h3>Riwayat Pengalaman</h3>
+    <div class="experience">
+        <div class="exp-item">
+            <h4>Production Team (New Balance)</h4>
+            <p class="loc">PT Glostar Indonesia, Kab. Sukabumi</p>
+        </div>
+        <div class="exp-item">
+            <h4>Ahli Farmasi & Caregiver</h4>
+            <p class="loc">Kota Sukabumi</p>
+        </div>
+    </div>
+</div>
+                                </div>
+                            </div>
+
+                            <p class="vision">"Melangkah dari Sukabumi, bercita-cita membawa keahlian hingga ke Jepang dan China."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: #2f3e46;
+    overflow-x: hidden;
+    background-color: #1b1b1b;
+}
+
+.background-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* Menggunakan gambar alam pegunungan yang sejuk */
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4)), 
+                url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+}
+
+#hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.profile-photo-container { margin-bottom: 25px; }
+
+.hero-profile-photo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 5px solid rgba(255,255,255,0.8);
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease;
+}
+
+.hero-profile-photo:hover { transform: scale(1.05); }
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+}
+
+.btn-primary {
+    margin-top: 30px;
+    padding: 12px 35px;
+    border-radius: 50px;
+    border: 1px solid white;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    backdrop-filter: blur(5px);
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.btn-primary:hover { background: white; color: #2d6a4f; }
+
+/* Modal Biografi */
+.glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    max-width: 900px;
+    margin: auto;
+    border-radius: 20px;
+    padding: 40px;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 40px;
+}
+
+.photo-box img { width: 100%; border-radius: 15px; border: 4px solid #52796f; }
+
+.lang-tags span {
+    display: inline-block;
+    background: #52796f;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin: 5px 2px;
+}
+
+.exp-item {
+    margin-bottom: 20px;
+    border-left: 3px solid #2d6a4f;
+    padding-left: 15px;
+}
+
+.exp-item h4 { color: #2d6a4f; }
+.loc { font-weight: bold; font-size: 0.9rem; margin: 2px 0; }
+.desc { font-size: 0.85rem; color: #555; }
+
+.hidden { display: none !important; }
+
+.btn-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    font-size: 2rem;
+    border: none; background: none; cursor: pointer;
+    color: #2d6a4f;
+}
+
+.vision {
+    margin-top: 25px;
+    font-style: italic;
+    color: #2d6a4f;
+    font-weight: 600;
+}
+.lang-switcher {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.btn-lang {
+    padding: 5px 15px;
+    border-radius: 20px;
+    border: 1px solid #2d6a4f;
+    background: transparent;
+    color: #2d6a4f;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.btn-lang.active, .btn-lang:hover {
+    background: #2d6a4f;
+    color: white;
+}
+
+.bio-content {
+    line-height: 1.6;
+    min-height: 100px; /* Agar tinggi box tetap stabil saat ganti teks */
+    transition: opacity 0.3s;
+}
+.lang-switcher {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.btn-lang {
+    padding: 5px 15px;
+    border-radius: 20px;
+    border: 1px solid #2d6a4f;
+    background: transparent;
+    color: #2d6a4f;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.btn-lang.active, .btn-lang:hover {
+    background: #2d6a4f;
+    color: white;
+}
+
+.bio-content {
+    line-height: 1.6;
+    min-height: 100px; /* Agar tinggi box tetap stabil saat ganti teks */
+    transition: opacity 0.3s;
+}
+</style>
+
+<script>
+    function bukaProfil() {
+    const hero = document.getElementById('hero');
+    const biografi = document.getElementById('biografi');
+
+    hero.style.opacity = "0";
+    setTimeout(() => {
+        hero.classList.add('hidden');
+        biografi.classList.remove('hidden');
+        biografi.style.opacity = "1";
+    }, 500);
+}
+
+function tutupProfil() {
+    const hero = document.getElementById('hero');
+    const biografi = document.getElementById('biografi');
+
+    biografi.style.opacity = "0";
+    setTimeout(() => {
+        biografi.classList.add('hidden');
+        hero.classList.remove('hidden');
+        hero.style.opacity = "1";
+    }, 500);
+}
+const teksBio = {
+    'id': 'Saya adalah mahasiswi Semester 3 program studi <strong>D3 Komputerisasi Akuntansi</strong> di <strong>Institut Citra Buana Indonesia</strong>. Mempelajari pemrograman dan akuntansi secara bersamaan memberikan tantangan tersendiri bagi saya—rumit namun sangat menarik untuk ditaklukkan.',
+    
+    'jp': '私は <strong>Institut Citra Buana Indonesia</strong> の <strong>D3 コンピュータ会計学科</strong> 3学期の学生、アユ・レスタリです。プログラミングと会計を同時に学ぶことは私にとって非常に興味深い挑戦です。いつか日本へ行くことが私の夢です。',
+    
+    'cn': '我是 <strong>阿玉 (Ayu Lestari)</strong>。我是 <strong>Institut Citra Buana Indonesia</strong> 会计电算化专业的三年级学生。学习编程和会计对我来说非常有吸引力。我的梦想是有一天能去中国。'
+};
+
+function ubahBahasa(lang) {
+    const bioElement = document.getElementById('bio-text');
+    const buttons = document.querySelectorAll('.btn-lang');
+
+    // Efek transisi halus
+    bioElement.style.opacity = 0;
+
+    setTimeout(() => {
+        bioElement.innerHTML = teksBio[lang];
+        bioElement.style.opacity = 1;
+    }, 300);
+
+    // Update status tombol aktif
+    buttons.forEach(btn => {
+        btn.classList.remove('active');
+        if(btn.innerText.toLowerCase().includes(lang === 'id' ? 'indonesia' : lang === 'jp' ? '日本' : '中文')) {
+            btn.classList.add('active');
+        }
+    });
+}
+</script>
